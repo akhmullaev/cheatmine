@@ -1,0 +1,1390 @@
+<!-- Главная (Десктоп) -->
+<!DOCTYPE html><html class="light" lang="ru"><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>FridgeChef — Ваш Кулинарный Редактор</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "error-dim": "#b92902",
+                            "surface-container": "#ffe3d2",
+                            "primary-fixed": "#ff7a2f",
+                            "on-tertiary-fixed-variant": "#5e4000",
+                            "on-surface-variant": "#7f512e",
+                            "surface": "#fff4ef",
+                            "primary-container": "#ff7a2f",
+                            "secondary-container": "#ffc69f",
+                            "on-primary-fixed-variant": "#4f1c00",
+                            "surface-variant": "#ffd4b9",
+                            "on-primary-container": "#401500",
+                            "on-tertiary-container": "#523700",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary-fixed-dim": "#eba60f",
+                            "on-secondary-fixed": "#552800",
+                            "on-primary-fixed": "#000000",
+                            "surface-container-highest": "#ffd4b9",
+                            "primary-dim": "#893600",
+                            "surface-tint": "#9c3f00",
+                            "outline": "#9e6b47",
+                            "tertiary-dim": "#6b4900",
+                            "primary-fixed-dim": "#f66700",
+                            "secondary-fixed": "#ffc69f",
+                            "secondary-dim": "#7e3e00",
+                            "secondary-fixed-dim": "#ffb37d",
+                            "primary": "#9c3f00",
+                            "outline-variant": "#dba078",
+                            "on-error": "#ffefec",
+                            "surface-bright": "#fff4ef",
+                            "surface-dim": "#ffc9a6",
+                            "error": "#b02500",
+                            "on-surface": "#4a2506",
+                            "on-tertiary": "#fff1df",
+                            "inverse-primary": "#fe6b00",
+                            "on-secondary-fixed-variant": "#803f00",
+                            "on-error-container": "#520c00",
+                            "inverse-surface": "#1c0900",
+                            "on-tertiary-fixed": "#372400",
+                            "tertiary-container": "#fbb423",
+                            "on-secondary": "#fff0e8",
+                            "inverse-on-surface": "#c99169",
+                            "tertiary-fixed": "#fbb423",
+                            "secondary": "#904800",
+                            "on-background": "#4a2506",
+                            "surface-container-low": "#ffede4",
+                            "on-secondary-container": "#723700",
+                            "error-container": "#f95630",
+                            "surface-container-high": "#ffdcc6",
+                            "tertiary": "#7a5400",
+                            "on-primary": "#fff0ea",
+                            "background": "#fff4ef"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "fontFamily": {
+                            "headline": ["Plus Jakarta Sans"],
+                            "body": ["Inter"],
+                            "label": ["Inter"]
+                        }
+                    },
+                },
+            }
+        </script>
+    <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            body {
+                font-family: 'Inter', sans-serif;
+                background-color: #fff4ef;
+                color: #4a2506;
+            }
+            h1, h2, h3, .brand-font {
+                font-family: 'Plus Jakarta Sans', sans-serif;
+            }
+            .tonal-transition {
+                background: linear-gradient(to bottom, #fff4ef, #ffede4);
+            }
+            .glass-header {
+                backdrop-filter: blur(20px);
+                background-color: rgba(255, 244, 239, 0.7);
+            }
+            .recipe-card-shadow {
+                box-shadow: 0 12px 32px rgba(74, 37, 6, 0.06);
+            }
+        </style>
+    </head>
+    <body class="bg-surface text-on-surface antialiased overflow-x-hidden">
+    <!-- SideNavBar (Authority: Shared Components JSON) -->
+    <aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 border-r-0 bg-white dark:bg-stone-950 tonal-shift bg-stone-50 dark:bg-stone-900 flex-col pt-24 pb-8 h-full z-40">
+    <div class="px-6 mb-10">
+    <h1 class="text-orange-600 font-black text-2xl tracking-tighter brand-font" style="">FridgeChef</h1>
+    <div class="mt-8 flex items-center space-x-3">
+    <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container">
+    <img alt="User Avatar" class="w-full h-full object-cover" data-alt="Stylized avatar of a professional chef with a friendly expression and a clean kitchen background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDURWv-BqiXRrZE_XWJ95-CvZPwUcwyVpgbhN4jpliJbUmaVLEp2U9HkVF6_OSZPSOHWQOz0x-jsxTaa9YtgrRYaDNssNIB3suHY0PPLWIltw7HEFh427_5ohm5sFCHCaOg0CdbPA3ElAiRWtKy3jRn78wUX3rRRTW9COB6rJyykWp4TTm1SpKHsaqKXAGZkr-oWSUax8PtV9CnjFlFYnmUhfkelT2lavRBFWd1Ltm0Pb1qthD59MPtFMtk1daK5qNtrvmLG1lYCcA" style="">
+    </div>
+    <div>
+    <p class="font-headline font-bold text-sm" style="">The Culinary Editorial</p>
+    <p class="text-xs text-on-surface-variant" style="">Premium Curator</p>
+    </div>
+    </div>
+    </div>
+    <nav class="flex-1 space-y-1">
+    <!-- Home is active based on page intent -->
+    <a class="flex items-center text-orange-600 dark:text-orange-400 font-bold bg-orange-50 dark:bg-orange-950/30 rounded-r-full px-6 py-3 Active: translate-x-1 transition-transform duration-200" href="#" style="">
+    <span class="material-symbols-outlined mr-3" data-icon="home" style="">home</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm" style="">Home</span>
+    </a>
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors" href="#" style="">
+    <span class="material-symbols-outlined mr-3" data-icon="bookmark" style="">bookmark</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm" style="">Saved</span>
+    </a>
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors" href="#" style="">
+    <span class="material-symbols-outlined mr-3" data-icon="shopping_basket" style="">shopping_basket</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm" style="">Grocery List</span>
+    </a>
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors" href="#" style="">
+    <span class="material-symbols-outlined mr-3" data-icon="group" style="">group</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm" style="">Community</span>
+    </a>
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors" href="#" style="">
+    <span class="material-symbols-outlined mr-3" data-icon="settings" style="">settings</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm" style="">Cabinet</span>
+    </a>
+    </nav>
+    <div class="px-6 mt-auto">
+    <button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full font-bold shadow-lg text-sm tracking-wide transition-transform active:scale-95" style="">
+                    Start Cooking
+                </button>
+    </div>
+    </aside>
+    <!-- TopNavBar (Authority: Shared Components JSON) -->
+    <header class="fixed top-0 w-full z-50 bg-stone-50/70 dark:bg-stone-900/70 backdrop-blur-xl shadow-sm dark:shadow-none h-20">
+    <div class="flex justify-between items-center px-8 h-full w-full max-w-screen-2xl mx-auto">
+    <div class="flex items-center space-x-12">
+    <span class="text-2xl font-bold tracking-tighter text-orange-600 dark:text-orange-500 brand-font md:ml-64 lg:ml-0" style="">FridgeChef</span>
+    <nav class="hidden lg:flex items-center space-x-8">
+    <a class="text-orange-600 dark:text-orange-400 font-bold border-b-2 border-orange-600 py-1 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight" href="#" style="">Discover</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight" href="#" style="">Recipes</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight" href="#" style="">Pantry</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors font-['Plus_Jakarta_Sans'] tracking-tight" href="#" style="">Plan</a>
+    </nav>
+    </div>
+    <div class="flex items-center space-x-6">
+    <div class="hidden sm:flex items-center bg-surface-container-low rounded-full px-4 py-2 border border-outline-variant/10">
+    <span class="material-symbols-outlined text-on-surface-variant text-sm mr-2" data-icon="search" style="">search</span>
+    <input class="bg-transparent border-none focus:ring-0 text-sm placeholder:text-on-surface-variant/50 w-48" placeholder="Поиск ингредиентов..." type="text">
+    </div>
+    <button class="text-on-surface-variant hover:text-primary transition-colors" style="">
+    <span class="material-symbols-outlined" data-icon="notifications" style="">notifications</span>
+    </button>
+    <div class="w-8 h-8 rounded-full overflow-hidden">
+    <img alt="Chef Profile" class="w-full h-full object-cover" data-alt="Portrait of a modern chef in a professional kitchen with a focused expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmhJq_hyyUdlbdZG_teUek6_2D5kaPIUrrm6rPfKd12I5SYt_3PJTRF8EHNNA8R2On1ylId-kJeCziaoU2fIyf1Ei349-hFqiaCA19-gFwDehQtf_hb0spEnughCfsFvB003N6LA_tfRjMfgKFPuQzedWy5Qcr985qWKTHIfGyZ4YgCzBnvAyJcsjc26E9gQDEyf6AY5hsPkbbaBMG5tLyR6bwNiL8SNu2sMl-yKhN-D_TAQ-Nc2S2wCz2CAZG-qyRwXMEfxmh1-Y" style="">
+    </div>
+    </div>
+    </div>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="md:ml-64 pt-20 min-h-screen">
+    <!-- Hero Search Section -->
+    <section class="relative px-8 pt-16 pb-24 overflow-hidden tonal-transition">
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+    <h2 class="text-6xl md:text-7xl font-extrabold tracking-tight mb-8 leading-[1.1] animate-in slide-in-from-bottom-4 duration-700" style="">
+                        Твое вдохновение <br> <span class="text-primary italic" style="">начинается здесь.</span>
+    </h2>
+    <div class="mt-12 p-2 bg-surface-container-lowest rounded-full shadow-2xl flex flex-col md:flex-row items-center gap-2 max-w-2xl mx-auto border border-outline-variant/5">
+    <div class="flex-1 flex items-center px-6 w-full">
+    <span class="material-symbols-outlined text-primary text-2xl mr-4" data-icon="kitchen" style="">kitchen</span>
+    <input class="w-full py-4 bg-transparent border-none focus:ring-0 text-lg font-medium placeholder:text-on-surface-variant/40" placeholder="Что в холодильнике?" type="text">
+    </div>
+    <button class="w-full md:w-auto px-8 py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full font-bold text-lg hover:shadow-orange-200 hover:shadow-xl transition-all active:scale-95" style="">
+                            Найти рецепт
+                        </button>
+    </div>
+    <div class="mt-6 flex justify-center">
+    <button class="flex items-center space-x-2 text-on-surface-variant hover:text-primary transition-colors font-medium px-6 py-2 rounded-full surface-container-highest/20" style="">
+    <span class="material-symbols-outlined text-lg" data-icon="history" style="">history</span>
+    <span class="" style="">У меня почти ничего нет</span>
+    </button>
+    </div>
+    </div>
+    <!-- Asymmetric Floating Images -->
+    <div class="absolute top-20 right-[-10%] w-72 h-72 rounded-[48px] overflow-hidden rotate-12 opacity-40 md:opacity-100 recipe-card-shadow">
+    <img alt="Food decor" class="w-full h-full object-cover" data-alt="Overhead view of a vibrant healthy salad bowl with fresh greens, eggs and avocado in soft light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW27AWK8EBuC_aJSvFTtSNK7GiloAhhJRsMtq0KFgrexNg_cKCNR0LDpiHIZMIEYV2UlYsswv3oI9UVVvmJ_W22VVARK8Rf-deR2w8I8xd9lsdZagltLCaYlIqUuU_gNPqmjt4GX0D0hOZJU6iVYKhGUaJJdDVFsUm_dHN5VBFFMk06OYf9stRyq7unTXLRlbKBk-5sSdov1ihQfFd6pjopPuJ_oQkmAqKZ6O1Q2mxcHzh6zcd6JBVBamB40ZakdX8_TCkC21v1WU" style="">
+    </div>
+    <div class="absolute bottom-10 left-[-5%] w-60 h-60 rounded-[32px] overflow-hidden -rotate-6 opacity-30 md:opacity-100 recipe-card-shadow">
+    <img alt="Food decor" class="w-full h-full object-cover" data-alt="Artistic close-up of grilled steak with rosemary and peppercorns on a dark ceramic plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKY1W1ajIS4S1qAq1QdVGT0vjG9xWHcWx0M0vf5n3eZSncSZdXBgqIcncEm1rVm-Js9R_YvgFo-NyLd-EFygl_hz31vsSFgQ4oXBLtEOXKekPfgwmG_jauJqH2QoqzTOqeZfARDGLKN8JbBp1i4nCW4ZXfnba_R0sSiiq47bPgQcu6iN1_JnHWp36GUO_KZ5QciZf_V1I3GRzNT1tPhE0826YBIk7AeRACjMPTmPUF3b4OABbF1yv6Hjn_fu5sZO2FIYLxNvVpVmw" style="">
+    </div>
+    </section>
+    <!-- Recipe Sections -->
+    <div class="px-8 py-16 space-y-24 max-w-screen-2xl mx-auto">
+    <!-- Quick Recipes (Bento Style) -->
+    <section>
+    <div class="flex justify-between items-end mb-10">
+    <div>
+    <span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block" style="">QUICK &amp; FRESH</span>
+    <h3 class="text-4xl font-bold tracking-tight" style="">Быстро за 15 минут</h3>
+    </div>
+    <a class="text-primary font-semibold flex items-center hover:gap-2 transition-all" href="#" style="">
+                            Смотреть все <span class="material-symbols-outlined ml-1" data-icon="arrow_forward" style="">arrow_forward</span>
+    </a>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[500px]">
+    <!-- Main Hero Bento Card -->
+    <div class="md:col-span-7 relative group overflow-hidden rounded-[32px] bg-surface-container-lowest recipe-card-shadow">
+    <img alt="Quick Pasta" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Creamy avocado pasta with cherry tomatoes and basil leaves, bright airy lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkovT4lCgcR-6AtCOi8x-7Of-tGiOjzwMyUf8qG6sqN4jdTJHi7jJut7YyR4A1lvWI-tyXkrNCZutkgDfLec9Mw8dPOxU5TeBqugR6PmQJyhrIMwM79cdZk2dSubezow2ddvwqUjVckMTD-YxDyvat-prNhqX1qpQHoPff_Dd7mdLxH1TpDEsE6-4h8hbDwcciMzsqflY9MS-tBISRUaF84huzOmb3bkWtLPzO6v6gCXfaUorBB9OsyIn3yYsCeUIkyvJUTY6d30U" style="">
+    <div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent flex flex-col justify-end p-8 text-on-primary">
+    <span class="bg-primary/90 text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full w-fit mb-3" style="">Vegan Friendly</span>
+    <h4 class="text-3xl font-bold mb-2" style="">Паста с авокадо и черри</h4>
+    <div class="flex items-center space-x-4 opacity-90 text-sm">
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-sm mr-1" data-icon="schedule" style="">schedule</span> 12 мин</span>
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-sm mr-1" data-icon="local_fire_department" style="">local_fire_department</span> 340 ккал</span>
+    </div>
+    </div>
+    </div>
+    <!-- Side Bento Column -->
+    <div class="md:col-span-5 grid grid-rows-2 gap-6">
+    <div class="relative group overflow-hidden rounded-[32px] bg-surface-container-low flex items-center p-6 border border-outline-variant/10">
+    <div class="flex-1 pr-4">
+    <h4 class="text-xl font-bold mb-2" style="">Греческий боул</h4>
+    <p class="text-sm text-on-surface-variant mb-4" style="">Легкий обед с фетой и оливками</p>
+    <span class="text-xs font-bold text-primary" style="">10 МИН</span>
+    </div>
+    <div class="w-32 h-32 rounded-2xl overflow-hidden recipe-card-shadow">
+    <img alt="Bowl" class="w-full h-full object-cover" data-alt="Fresh Mediterranean salad bowl with chickpeas, feta cheese and cucumbers in natural daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhkB---9JRJof1-Rb0mg2hKwfemRqus2zw7WmYgeYDCPJw3TomRlWcjBIj71BANUjbXE55nGdvrtXJGFe2N1zP3paQU2D2ZWElGxlSrTUonF83KUf9tiu26idOtlNQeSiq0F1TBROQKldMtUHTLJnnxO0YqZcL1KKogHiEZFFWX9N4-UQQDhurjWIe_v6GXX1VQuouazgcouNu7m1oOHrGMhb7hQbpVC_9jYLNfSQNE5JuH0QwQAu4yVXEVUqVahhZe9z_0oI4USk" style="">
+    </div>
+    </div>
+    <div class="relative group overflow-hidden rounded-[32px] bg-surface-container-lowest flex items-center p-6 recipe-card-shadow">
+    <div class="flex-1 pr-4">
+    <h4 class="text-xl font-bold mb-2" style="">Тайский салат</h4>
+    <p class="text-sm text-on-surface-variant mb-4" style="">Пикантный микс с креветками</p>
+    <span class="text-xs font-bold text-primary" style="">15 МИН</span>
+    </div>
+    <div class="w-32 h-32 rounded-2xl overflow-hidden">
+    <img alt="Salad" class="w-full h-full object-cover" data-alt="Spicy Thai shrimp salad with glass noodles and cilantro on a white plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVXTOx2xK-eHfzh5r6F3zV_TgZubW_h4uDivlywnq_o9BoACIZAb63_5Um8WVHNGySFSnXV6HtGstkVb7cCx5ZRQTzYE9tDfY3Zeo4Or66mfL9eWGgPpfspdu19IBt_5GLagJeyOY3ijclSknNusedXSBw5WG32Y8UgQTb7rEcLe0CDjYNNSmlbMWfT1TIVNy1rL7sjsRxwyM6uUk9zN5kMLqOWeT5KSDWOyDIUv2-VHbBkqgP7uq95RJkdPr-KOt1x-2nMx7YHGg" style="">
+    </div>
+    </div>
+    </div>
+    </div>
+    </section>
+    <!-- Popular Section (Editorial Slider Style) -->
+    <section class="pb-20">
+    <div class="flex items-center justify-between mb-10">
+    <h3 class="text-4xl font-bold tracking-tight" style="">Популярное сейчас</h3>
+    <div class="flex space-x-2">
+    <button class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all" style="">
+    <span class="material-symbols-outlined" data-icon="chevron_left" style="">chevron_left</span>
+    </button>
+    <button class="w-12 h-12 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-primary hover:text-white transition-all" style="">
+    <span class="material-symbols-outlined" data-icon="chevron_right" style="">chevron_right</span>
+    </button>
+    </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <!-- Card 1 -->
+    <div class="group cursor-pointer">
+    <div class="aspect-[4/5] rounded-[24px] overflow-hidden mb-5 relative recipe-card-shadow">
+    <img alt="Risotto" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Gourmet saffron risotto with parmesan tuile and microgreens on a matte black plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPeXuePzbCzgdoi49-Xe_8STu_fdYuAnFSXVrgtDYiOQYrXqZbuEFKEm_LXKDcu4SRXz8GXKbdsKxLmLYVh_yWSpSdP-mfqhZj1a4YC0YSK8zoX6vjL_Wq0SOTcGLaxJuWq7QmV__LcT9L0rnhtuLc4_fmkFmIusHYYkX6Nt70S2xpy0ZnBO3T_nqipLFc684uab34H9sKlWOvP_HnMGg6m9t_Af8SIMa5AOT7-pXPWPzoof2UwS7H-o0wuaP21baUT7EKX7ASEcI" style="">
+    <div class="absolute top-4 right-4">
+    <button class="w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-primary shadow-sm" style="">
+    <span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: &quot;FILL&quot; 1;">favorite</span>
+    </button>
+    </div>
+    </div>
+    <span class="text-tertiary font-bold text-[10px] tracking-widest uppercase mb-1 block" style="">Итальянская кухня</span>
+    <h5 class="text-xl font-bold leading-tight group-hover:text-primary transition-colors" style="">Шафрановое ризотто с пармезаном</h5>
+    <div class="flex items-center mt-3 space-x-4 text-sm text-on-surface-variant">
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="star" style="">star</span> 4.9</span>
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="sentiment_satisfied" style="">sentiment_satisfied</span> Легко</span>
+    </div>
+    </div>
+    <!-- Card 2 -->
+    <div class="group cursor-pointer">
+    <div class="aspect-[4/5] rounded-[24px] overflow-hidden mb-5 relative recipe-card-shadow">
+    <img alt="Burger" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Artisanal wagyu beef burger with caramelized onions and melted brie on a brioche bun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRCQj92UkhkE7Tb31Fh69dwoRtmkphcdKQbRvf5AmRp90gzYitUeH4Sw55-QFfrXG3xHq6fBGuXSCNzxy2gceqmPCUsXgzW7CJnQjRCTm9YGGJ9cRS7b3x2h2ENMQ62biB13hTjqaxPqqaFAlSBJAsLxvmpFC_R26coyn2F1OG0W3-hUHnF9z3jjhSnWdlaHyq6o5BR6EweMjqXC3WiE0BaJUAdTm59lBDrUr43VaJPnUaYKjek-TSGYmMeYsoQEO_8d-6ZBwtW0A" style="">
+    <div class="absolute top-4 right-4">
+    <button class="w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface-variant shadow-sm hover:text-primary" style="">
+    <span class="material-symbols-outlined" data-icon="favorite" style="">favorite</span>
+    </button>
+    </div>
+    </div>
+    <span class="text-tertiary font-bold text-[10px] tracking-widest uppercase mb-1 block" style="">Ужин</span>
+    <h5 class="text-xl font-bold leading-tight group-hover:text-primary transition-colors" style="">Трюфельный бургер с бри</h5>
+    <div class="flex items-center mt-3 space-x-4 text-sm text-on-surface-variant">
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="star" style="">star</span> 5.0</span>
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="sentiment_neutral" style="">sentiment_neutral</span> Средне</span>
+    </div>
+    </div>
+    <!-- Card 3 -->
+    <div class="group cursor-pointer">
+    <div class="aspect-[4/5] rounded-[24px] overflow-hidden mb-5 relative recipe-card-shadow">
+    <img alt="Ribs" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Slow-cooked barbecue pork ribs with a glossy glaze and homemade coleslaw side dish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4hre147qS2HOOa4Lcz-M_W3Aww0cpNMXUQ7E6Ibqbm-5TVKk723onlN9yP2mNXYNtSKhNToeSlhTZHsVh_cgVn7s3Vk_hkueHBQBCwULlFPVnCCDQprhi1mYwBugcIsYAtxSC-PXZp7Ts2GXwYJDx5Z7L4xVX7rip164A5ahSoF-9Pek4X_LC3V2EsXkhVks2JLOE3jc1jMBNYbfd4v1a3Ul3MEchiHFSKXpcFvYF65wHCrT9wAbeBQKslDH8DY0dzYPvbtI8mCM" style="">
+    <div class="absolute top-4 right-4">
+    <button class="w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface-variant shadow-sm hover:text-primary" style="">
+    <span class="material-symbols-outlined" data-icon="favorite" style="">favorite</span>
+    </button>
+    </div>
+    </div>
+    <span class="text-tertiary font-bold text-[10px] tracking-widest uppercase mb-1 block" style="">Гриль</span>
+    <h5 class="text-xl font-bold leading-tight group-hover:text-primary transition-colors" style="">Ребрышки BBQ в вишневой глазури</h5>
+    <div class="flex items-center mt-3 space-x-4 text-sm text-on-surface-variant">
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="star" style="">star</span> 4.8</span>
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="sentiment_very_satisfied" style="">sentiment_very_satisfied</span> Профи</span>
+    </div>
+    </div>
+    <!-- Card 4 -->
+    <div class="group cursor-pointer">
+    <div class="aspect-[4/5] rounded-[24px] overflow-hidden mb-5 relative recipe-card-shadow">
+    <img alt="Dessert" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="Fluffy stack of pancakes with fresh blueberries and maple syrup drizzle, soft morning sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq12wiJswnnVA75vkOtbhNzs-IUJjBj-9nfBXjqy_WnP5sTTFe8wVt-Qan5X-wUXMf-qIlpznNPxD9iBRQWJ7usa0vNQdNdP9zwlGPWQHe-YOQ_RWwUy0V_f2vxasnOpmHUgQ_-6TIm6H2s-sARTxZ3pnDDL_v-lJx4lUwSR0IlxaLyqM6GO2MnB2SkAOdJaBfchsof-Mj2yVBm7npdpR2OXu0rfJwtrBvaFcE9uc2uPTgga_vTrhMVc4Jd0B34-QLfbojjFtvXRk" style="">
+    <div class="absolute top-4 right-4">
+    <button class="w-10 h-10 rounded-full bg-white/80 backdrop-blur-md flex items-center justify-center text-on-surface-variant shadow-sm hover:text-primary" style="">
+    <span class="material-symbols-outlined" data-icon="favorite" style="">favorite</span>
+    </button>
+    </div>
+    </div>
+    <span class="text-tertiary font-bold text-[10px] tracking-widest uppercase mb-1 block" style="">Завтраки</span>
+    <h5 class="text-xl font-bold leading-tight group-hover:text-primary transition-colors" style="">Панкейки с голубикой и кленовым сиропом</h5>
+    <div class="flex items-center mt-3 space-x-4 text-sm text-on-surface-variant">
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="star" style="">star</span> 4.7</span>
+    <span class="flex items-center" style=""><span class="material-symbols-outlined text-xs mr-1" data-icon="sentiment_satisfied" style="">sentiment_satisfied</span> Легко</span>
+    </div>
+    </div>
+    </div>
+    </section>
+    </div>
+    <!-- Taste Profiles / Mood Section -->
+    <section class="px-8 py-20 bg-surface-container-low">
+    <div class="max-w-screen-2xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+    <div class="lg:w-1/2">
+    <h2 class="text-5xl font-extrabold tracking-tight mb-6" style="">Готовьте по настроению</h2>
+    <p class="text-lg text-on-surface-variant mb-10 max-w-lg" style="">Мы не просто ищем рецепты, мы создаем палитру вкусов для вашего дня. Выберите, что вы чувствуете сегодня.</p>
+    <div class="grid grid-cols-2 gap-4">
+    <div class="p-6 bg-surface-container-lowest rounded-3xl recipe-card-shadow flex items-center space-x-4 cursor-pointer hover:-translate-y-1 transition-transform">
+    <div class="w-12 h-12 rounded-full bg-orange-100 flex items-center justify-center text-primary">
+    <span class="material-symbols-outlined" style="">local_fire_department</span>
+    </div>
+    <span class="font-bold" style="">Пряное</span>
+    </div>
+    <div class="p-6 bg-surface-container-lowest rounded-3xl recipe-card-shadow flex items-center space-x-4 cursor-pointer hover:-translate-y-1 transition-transform">
+    <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+    <span class="material-symbols-outlined" style="">ac_unit</span>
+    </div>
+    <span class="font-bold" style="">Освежающее</span>
+    </div>
+    <div class="p-6 bg-surface-container-lowest rounded-3xl recipe-card-shadow flex items-center space-x-4 cursor-pointer hover:-translate-y-1 transition-transform">
+    <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600">
+    <span class="material-symbols-outlined" style="">eco</span>
+    </div>
+    <span class="font-bold" style="">Здоровое</span>
+    </div>
+    <div class="p-6 bg-surface-container-lowest rounded-3xl recipe-card-shadow flex items-center space-x-4 cursor-pointer hover:-translate-y-1 transition-transform">
+    <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center text-pink-600">
+    <span class="material-symbols-outlined" style="">bakery_dining</span>
+    </div>
+    <span class="font-bold" style="">Сладкое</span>
+    </div>
+    </div>
+    </div>
+    <div class="lg:w-1/2 relative">
+    <div class="w-full aspect-square rounded-full border-2 border-dashed border-outline-variant/30 flex items-center justify-center p-12">
+    <div class="w-full h-full rounded-full overflow-hidden relative recipe-card-shadow">
+    <img alt="Kitchen mood" class="w-full h-full object-cover" data-alt="A beautifully organized modern kitchen island with fresh vegetables, copper pots and natural window lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtwLXY060BpxQooVVZwDKsRHKFVnXluI8SeaSRGnVsFkwQZW1nffLdhtvaMXHZwO9GohQUztc7NvBjwDG55gblgM1D83J3EpmgQ46gXbgxBhBti8a2kvePSyjZfsFo7E5iGLA6rAHQjUfDT_EchI_IsikSmpczS6qqv-lYn4gSbI2g6OO9DaOyxG6Bn3aLqqBdm6mzeXGUTeoI2-i3Dqs18VCsOrDNWz48O2pCrruL6JA53V6GUqWJZlZlTfjp7s416vaRWX7F9iY" style="">
+    <div class="absolute inset-0 bg-primary/20 mix-blend-overlay"></div>
+    </div>
+    </div>
+    <!-- Overlapping Decorative Element -->
+    <div class="absolute -bottom-8 -right-8 w-48 h-48 bg-tertiary-container rounded-[32px] flex flex-col items-center justify-center text-on-tertiary-container p-6 shadow-xl rotate-6">
+    <span class="text-4xl font-black mb-1" style="">500+</span>
+    <span class="text-xs font-bold uppercase tracking-widest text-center" style="">Новых рецептов еженедельно</span>
+    </div>
+    </div>
+    </div>
+    </section>
+    </main>
+    <!-- Contextual FAB (Only on specific primary screens) -->
+    <button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50" style="">
+    <span class="material-symbols-outlined text-3xl" style="">add</span>
+    </button>
+    </body></html>
+    
+    <!-- Категории (Десктоп) -->
+    <!DOCTYPE html>
+    
+    <html class="light" lang="ru"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FridgeChef - Explore Screen</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "error-dim": "#b92902",
+                            "surface-container": "#ffe3d2",
+                            "primary-fixed": "#ff7a2f",
+                            "on-tertiary-fixed-variant": "#5e4000",
+                            "on-surface-variant": "#7f512e",
+                            "surface": "#fff4ef",
+                            "primary-container": "#ff7a2f",
+                            "secondary-container": "#ffc69f",
+                            "on-primary-fixed-variant": "#4f1c00",
+                            "surface-variant": "#ffd4b9",
+                            "on-primary-container": "#401500",
+                            "on-tertiary-container": "#523700",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary-fixed-dim": "#eba60f",
+                            "on-secondary-fixed": "#552800",
+                            "on-primary-fixed": "#000000",
+                            "surface-container-highest": "#ffd4b9",
+                            "primary-dim": "#893600",
+                            "surface-tint": "#9c3f00",
+                            "outline": "#9e6b47",
+                            "tertiary-dim": "#6b4900",
+                            "primary-fixed-dim": "#f66700",
+                            "secondary-fixed": "#ffc69f",
+                            "secondary-dim": "#7e3e00",
+                            "secondary-fixed-dim": "#ffb37d",
+                            "primary": "#9c3f00",
+                            "outline-variant": "#dba078",
+                            "on-error": "#ffefec",
+                            "surface-bright": "#fff4ef",
+                            "surface-dim": "#ffc9a6",
+                            "error": "#b02500",
+                            "on-surface": "#4a2506",
+                            "on-tertiary": "#fff1df",
+                            "inverse-primary": "#fe6b00",
+                            "on-secondary-fixed-variant": "#803f00",
+                            "on-error-container": "#520c00",
+                            "inverse-surface": "#1c0900",
+                            "on-tertiary-fixed": "#372400",
+                            "tertiary-container": "#fbb423",
+                            "on-secondary": "#fff0e8",
+                            "inverse-on-surface": "#c99169",
+                            "tertiary-fixed": "#fbb423",
+                            "secondary": "#904800",
+                            "on-background": "#4a2506",
+                            "surface-container-low": "#ffede4",
+                            "on-secondary-container": "#723700",
+                            "error-container": "#f95630",
+                            "surface-container-high": "#ffdcc6",
+                            "tertiary": "#7a5400",
+                            "on-primary": "#fff0ea",
+                            "background": "#fff4ef"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "fontFamily": {
+                            "headline": ["Plus Jakarta Sans"],
+                            "body": ["Inter"],
+                            "label": ["Inter"]
+                        }
+                    },
+                },
+            }
+        </script>
+    <style>
+            body { font-family: 'Inter', sans-serif; }
+            h1, h2, h3, .headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            .tonal-transition { transition: background-color 0.3s ease; }
+            .ambient-shadow { box-shadow: 0 12px 32px rgba(74, 37, 6, 0.08); }
+        </style>
+    </head>
+    <body class="bg-surface text-on-surface selection:bg-secondary-container">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 bg-stone-50/70 dark:bg-stone-900/70 backdrop-blur-xl shadow-sm dark:shadow-none font-['Plus_Jakarta_Sans'] tracking-tight">
+    <div class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto">
+    <div class="text-2xl font-bold tracking-tighter text-orange-600 dark:text-orange-500">FridgeChef</div>
+    <nav class="hidden md:flex items-center space-x-8">
+    <a class="text-orange-600 dark:text-orange-400 font-bold border-b-2 border-orange-600 transition-colors" href="#">Discover</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 transition-colors" href="#">Recipes</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 transition-colors" href="#">Pantry</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 transition-colors" href="#">Plan</a>
+    </nav>
+    <div class="flex items-center gap-6">
+    <div class="relative group hidden lg:block">
+    <input class="bg-surface-container-low border-none rounded-full px-6 py-2 w-64 focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all outline-none text-sm" placeholder="Search recipes..." type="text"/>
+    <span class="material-symbols-outlined absolute right-4 top-2 text-on-surface-variant">search</span>
+    </div>
+    <button class="text-stone-600 hover:text-orange-600 transition-colors">
+    <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+    </button>
+    <img alt="Chef Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary-container ring-offset-2 ring-offset-surface" data-alt="Close up portrait of a professional chef in a white uniform smiling warmly in a sunlit kitchen environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL1cfVITI6L8OFUqqocDPV_8V-uqly8r4hXzS6mtxMD2jm86yOfNY_4K13_jwu7alfL53Q36213-K2YSHBYnspGcolZ1608Lhtihnl-PTmRaNkX0TAhtbMFGMuJB5TGRaKytN-cp3cGWbuMZNflvQM7tuJucGHnNrt1ycm_ZBp3H6AXoyeTYtnEbC_YBj-5aXXkqImQiASNgmcXYsrMLz8HZ2CQ5za2DR5IprZUu7xtN50vfCBwwuqPzJcukAW7gTxga9HTosV_Kg"/>
+    </div>
+    </div>
+    </header>
+    <!-- SideNavBar (Desktop Only) -->
+    <aside class="hidden xl:flex h-screen w-64 fixed left-0 top-0 pt-24 pb-8 flex-col bg-stone-50 dark:bg-stone-900 z-40">
+    <div class="px-8 mb-10">
+    <h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant opacity-60 mb-2">Editor's Choice</h3>
+    <p class="text-orange-600 font-black text-lg">The Culinary Editorial</p>
+    <p class="text-xs text-stone-500 mt-1">Premium Curator</p>
+    </div>
+    <nav class="flex flex-col flex-grow">
+    <a class="flex items-center gap-4 px-8 py-4 text-orange-600 dark:text-orange-400 font-bold bg-orange-50 dark:bg-orange-950/30 rounded-r-full group transition-all duration-200" href="#">
+    <span class="material-symbols-outlined" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+    <span>Home</span>
+    </a>
+    <a class="flex items-center gap-4 px-8 py-4 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-all duration-200" href="#">
+    <span class="material-symbols-outlined" data-icon="bookmark">bookmark</span>
+    <span>Saved</span>
+    </a>
+    <a class="flex items-center gap-4 px-8 py-4 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-all duration-200" href="#">
+    <span class="material-symbols-outlined" data-icon="shopping_basket">shopping_basket</span>
+    <span>Grocery List</span>
+    </a>
+    <a class="flex items-center gap-4 px-8 py-4 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-all duration-200" href="#">
+    <span class="material-symbols-outlined" data-icon="group">group</span>
+    <span>Community</span>
+    </a>
+    <a class="flex items-center gap-4 px-8 py-4 text-stone-500 dark:text-stone-400 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-all duration-200 mt-auto" href="#">
+    <span class="material-symbols-outlined" data-icon="settings">settings</span>
+    <span>Settings</span>
+    </a>
+    </nav>
+    <div class="px-6 mt-8">
+    <button class="w-full py-3 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full font-bold shadow-md hover:scale-95 transition-transform">
+                    Start Cooking
+                </button>
+    </div>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main class="xl:pl-64 pt-28 pb-20 px-6 md:px-12 max-w-screen-2xl mx-auto">
+    <!-- Hero Banner Section -->
+    <section class="relative rounded-[2rem] overflow-hidden aspect-[21/9] mb-16 ambient-shadow">
+    <img alt="Fresh produce" class="absolute inset-0 w-full h-full object-cover" data-alt="Abundant spread of fresh organic vegetables and fruits on a rustic wooden table with soft morning sunlight filtering through" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASdVv_p5c1vxCETPiq6m5h0_aN4eD1WCH4nL2BOWHigtpm0IZP7oNxtQRiiNukv0GVSVYzhu4dNuA0ed9RyegG0d5HRgblPclHN7L0j2pTSjXEwLljx50FdGVaCUhpfz4nt3_RPeiniT1ONcivB1oA3_H2GXa92-fy8SsdQy6wKEu_NHnxhTXSSsN5llX7iBZmO8NDSSVyvQEj33mtFxmk70K1876vWoynXAMkXBeY8_p9cXeqHYFJhdf1a729XiIzlI0DY_5ekis"/>
+    <div class="absolute inset-0 bg-gradient-to-r from-on-surface/80 via-on-surface/40 to-transparent flex items-center px-12">
+    <div class="max-w-xl text-white">
+    <span class="inline-block px-4 py-1 bg-primary text-xs font-bold rounded-full mb-4 uppercase tracking-widest">Seasonal Selects</span>
+    <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-[1.1] tracking-tight">Готовим из свежих продуктов</h1>
+    <p class="text-lg text-white/90 mb-8 font-body max-w-md">Откройте для себя вкусы своего региона. Поддержите местных фермеров и создавайте шедевры.</p>
+    <button class="px-8 py-4 bg-surface-container-lowest text-primary rounded-full font-bold flex items-center gap-3 hover:bg-primary hover:text-white transition-all duration-300">
+                            Искать локальные продукты
+                            <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+    </div>
+    </div>
+    </section>
+    <!-- Bento Grid: Популярно сейчас -->
+    <section class="mb-20">
+    <div class="flex justify-between items-end mb-10">
+    <div>
+    <span class="text-primary font-bold text-sm tracking-widest uppercase mb-2 block">Trending</span>
+    <h2 class="text-4xl font-extrabold text-on-surface tracking-tighter">Популярно сейчас</h2>
+    </div>
+    <button class="text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                        Смотреть всё
+                        <span class="material-symbols-outlined">trending_flat</span>
+    </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+    <!-- Main Feature Card -->
+    <div class="md:col-span-2 md:row-span-2 relative group rounded-[2.5rem] overflow-hidden bg-surface-container-lowest ambient-shadow">
+    <img alt="Salad" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Exquisite vibrant Buddha bowl with roasted chickpeas, kale, radishes, and tahini dressing, high-end food styling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7fZ2QfaQFi04qw-iSywsbJQhlSAACUfj2cH89V2R307oL83wXygZ-e27U8ZdGuk_R2djSM4TqqpUhkKVrewBaCPr5yoKOh3PWPShZ8FdRDyAehh39YsClyJSeRgRBtbOLrvXL8r-hzbc_g1AvlROIclv0G2CGmRvoa1TqmJRQQh2Wn1VcRJoXgzitLgaLo_BazKwmxu4V8ewPMKksPgyPvQ9Qy_XoDdvE7kKShVd5grLeQXMz5ByaHWF8CkhOwLqo7qS-GJOdz-s"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10">
+    <div class="flex gap-2 mb-4">
+    <span class="px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 text-white rounded-full text-xs font-medium">15 мин</span>
+    <span class="px-3 py-1 bg-white/20 backdrop-blur-md border border-white/30 text-white rounded-full text-xs font-medium">Веган</span>
+    </div>
+    <h3 class="text-3xl font-bold text-white mb-4">Летний салат с цитрусовой заправкой</h3>
+    <p class="text-white/80 line-clamp-2 mb-6">Освежающий микс зелени, сезонных ягод и крафтового соуса от нашего шефа.</p>
+    <div class="flex items-center gap-3">
+    <img alt="Author" class="w-8 h-8 rounded-full border-2 border-white" data-alt="Portrait of a female food blogger with a kind smile, lifestyle photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsDaUkBpf0Akt-kdQeT0tebfQRbyjSr7jmIu3R9f5mg1GeOzlix1dBSc3pNJwkGmekoPXCKZTtTj-wAoIxviEMWYNbn8Iw7QX7eQ20plhUstIeZrK6MYyTmThSWXA-jFKeRj_ZEM4ZfPs2m7Klqf0Ktmh-pKFD0VU2wkxEf0-STaujeb4GzR-oKBJdjl3wh8jFAvr6BwkN0oxOWGbzC0xYwoPg7PFoMkwe6qCNea-krtZTR4vMJ9PFktPXMXwdK3AjXU0HJzeAz3M"/>
+    <span class="text-white font-medium text-sm">Анна М.</span>
+    </div>
+    </div>
+    </div>
+    <!-- Secondary Card 1 -->
+    <div class="md:col-span-2 relative group rounded-[2.5rem] overflow-hidden bg-surface-container-low flex">
+    <div class="w-1/2 p-8 flex flex-col justify-center">
+    <span class="text-tertiary font-bold text-xs uppercase mb-2">Top Rated</span>
+    <h3 class="text-xl font-bold mb-4">Паста карбонара: классический рецепт</h3>
+    <div class="flex items-center gap-4 text-on-surface-variant text-sm">
+    <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> 20 мин</div>
+    <div class="flex items-center gap-1 text-tertiary"><span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span> 4.9</div>
+    </div>
+    </div>
+    <div class="w-1/2 overflow-hidden">
+    <img alt="Pasta" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Creamy spaghetti carbonara with crispy pancetta and fresh black pepper in a stylish ceramic bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlxo1kEZG_FdkSGKenjDbbXtmqabLBkfQTnQv5k-Ci7snonlQje9nRLLNw82bklZOp5NsNshGDvR6ueYFuU-KP6gWKLBdFv8l7OuD8ddu_E1g8LyTcxnsmIVMS-r9Sbd_Q7hKHHQhXVPPHT1SVM_jiTsZmHsHUc-yiWN0qoLp7vjTEkVLmpUj3jmQ_t0gU6IFynpJkFswk-nnRpyXszIfxevphb5V79bGhMDuEECLm2KtLKGAQ1Tr-Kv2_lXZjkFZSInRMXTrGnMU"/>
+    </div>
+    </div>
+    <!-- Small Grid 1 -->
+    <div class="relative group rounded-[2.5rem] overflow-hidden bg-surface-container-lowest ambient-shadow">
+    <img alt="Pizza" class="w-full h-40 object-cover" data-alt="Neapolitan pizza with bubbling mozzarella and fresh basil leaves on a dark stone background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtyy80oeaW_75v-B5nC4uL_TRwNdcuxQMimhTY-CjJUZErUn9WLw5L6zox6_mwSrMp1TIO-75oGR_TKwm86jDEvk-RwME-J1NHftxHpRfj0oXPOBgts4XL4lziWNWlNagZ-krOktjU76mgk5qn1yTLE19u4sDZH9pmTJ8RzhVzgCcXa7ncSELesX_8q8A9JyHlO2GL0myY49rkB_EO6N_vliqMPUwIoEu_7F3PQIUukTUemvqa1sTZsq1IPxsyzrUe1U4ytM28bdg"/>
+    <div class="p-6">
+    <h4 class="font-bold text-on-surface mb-2">Мини-пиццы Маргарита</h4>
+    <p class="text-xs text-on-surface-variant">Идеально для вечеринки с друзьями</p>
+    </div>
+    </div>
+    <!-- Small Grid 2 -->
+    <div class="relative group rounded-[2.5rem] overflow-hidden bg-surface-container-lowest ambient-shadow">
+    <img alt="Avocado Toast" class="w-full h-40 object-cover" data-alt="Artisanal avocado toast with poached egg and microgreens on rustic sourdough bread" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcyePDuK6P4BnokAZhJtpXIWVxiTM77iE_A4BhtbV0OepiR_QP4CxfGyUtm5F9D9rIg8J1wzH9FiFrAyCaW2kXegEdDYz2MBzfEFuVbDHjdJ6TTJPD4eGvy85Fxksxcy-VJ1lxgEW5sz3iLxdRRTJauXEHGtaPcSUq8_H3imz0YxybpBdxhdjT52Rzrg4RynCGd80D4MAl4jWhoMQKgN1m_lfVcv3j2QusLmntuNCG3-Z3A97kie3tdNzE66VVn3ImMcDqmxMo3iA"/>
+    <div class="p-6">
+    <h4 class="font-bold text-on-surface mb-2">Авокадо-тост 2.0</h4>
+    <p class="text-xs text-on-surface-variant">Завтрак, который дарит энергию</p>
+    </div>
+    </div>
+    </div>
+    </section>
+    <!-- Quick Meals Horizontal Scroll Section -->
+    <section class="mb-20">
+    <div class="flex items-center gap-4 mb-10">
+    <h2 class="text-4xl font-extrabold text-on-surface tracking-tighter">Быстрые блюда</h2>
+    <div class="h-[2px] flex-grow bg-outline-variant/20"></div>
+    <div class="flex gap-2">
+    <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary-container hover:border-primary-container hover:text-white transition-all">
+    <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+    <button class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center hover:bg-primary-container hover:border-primary-container hover:text-white transition-all">
+    <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+    </div>
+    </div>
+    <div class="flex gap-8 overflow-x-auto pb-8 snap-x no-scrollbar">
+    <!-- Quick Card 1 -->
+    <div class="flex-shrink-0 w-72 snap-start">
+    <div class="relative rounded-3xl overflow-hidden mb-4 aspect-square group">
+    <img alt="Smoothie" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Deep purple berry smoothie bowl topped with granola, seeds, and edible flowers on a soft pink surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSNT2Ih7QKX-74JYaRA2bJI7J5xE-6ysocOiXbNsTFCm9mPhaTQr1aiqBeEE7-IgzyaAXU3whf1s7g9lipEu3sJJIlGdjK2WwNKwTRVSkBGwyqtoQRLUb6PgBUpCzJEUCu9sx7Oz0PHONp9DJyRcVBGW9aANj_ZLWh8Wfogr6roCCP-XEKHlmyQ5v4tGr-o4KwHHyJj06FG8Why3WXZhO94pfmG3xbtilb-k9gpUVbZ2633-n677dG53-E8ujaR4q648cl_zVr1eU"/>
+    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full text-primary ambient-shadow cursor-pointer">
+    <span class="material-symbols-outlined text-xl">favorite</span>
+    </div>
+    <div class="absolute bottom-4 left-4 flex gap-1">
+    <div class="w-2 h-2 rounded-full bg-primary"></div>
+    <div class="w-2 h-2 rounded-full bg-white/50"></div>
+    <div class="w-2 h-2 rounded-full bg-white/50"></div>
+    </div>
+    </div>
+    <h3 class="font-bold text-lg mb-1">Ягодный боул</h3>
+    <div class="flex items-center justify-between text-on-surface-variant">
+    <span class="text-sm font-medium">8 минут</span>
+    <div class="flex gap-1">
+    <span class="material-symbols-outlined text-tertiary text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+    <span class="text-xs font-bold text-on-surface">4.8</span>
+    </div>
+    </div>
+    </div>
+    <!-- Quick Card 2 -->
+    <div class="flex-shrink-0 w-72 snap-start">
+    <div class="relative rounded-3xl overflow-hidden mb-4 aspect-square group">
+    <img alt="Steak" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Juicy pan-seared steak with rosemary and butter basting in a cast iron skillet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-XPJioS1MXlB6BG4y-F2t76A9JOYO3zzfv1oYJ-X5shnmTdxb7xhJJsu93oEHiFcGUZtIS-uct2ty2QgZDAT_bqaA2RNrNHCikzboqBwD3Acftn1Wxt9kTkGk2dq5U7GJ8O_IkfvtLerSWV_dGJ4Q5Wd_RFmT8AWU10-jaK6hXL1V8IeVQ--SbSE7EF06QfMnuGVCxOSCqlxO69ZC1xBFidYARlIyz8gvej7lix6fzcsmBu4xnB9EAtEBh4pUaaaBfll3E--teg8"/>
+    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full text-primary ambient-shadow cursor-pointer">
+    <span class="material-symbols-outlined text-xl">favorite</span>
+    </div>
+    </div>
+    <h3 class="font-bold text-lg mb-1">Говядина по-домашнему</h3>
+    <div class="flex items-center justify-between text-on-surface-variant">
+    <span class="text-sm font-medium">12 минут</span>
+    <div class="flex gap-1">
+    <span class="material-symbols-outlined text-tertiary text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+    <span class="text-xs font-bold text-on-surface">4.9</span>
+    </div>
+    </div>
+    </div>
+    <!-- Quick Card 3 -->
+    <div class="flex-shrink-0 w-72 snap-start">
+    <div class="relative rounded-3xl overflow-hidden mb-4 aspect-square group">
+    <img alt="Bowl" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist top view of a poke bowl with fresh tuna, avocado, and edamame beans in a white ceramic bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXL_E0cUbUDDLzOxYsMuFMeUhahdl-6cWcZwsgALPBbl8ng6AE2MKjsn2xxM7OpkAGDo_81wvwEjplqBBv3UqPePad73HSF8GVqUvYLwuJRW1dkLl4lX2kdEzsSRJ1g2mQcNhvBP-69IrONdGiA54MSTcktWXGSy9-sB6QeUccFqbQy_lu5_QWxNrits7WPPhZkFGusLpqMMBaHQzg72EI02hHMsgcmElXG_C3kdAN7B9iO3ZweE__4MNCYSPjGkC_4du-1JWsge0"/>
+    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full text-primary ambient-shadow cursor-pointer">
+    <span class="material-symbols-outlined text-xl">favorite</span>
+    </div>
+    </div>
+    <h3 class="font-bold text-lg mb-1">Поке с тунцом</h3>
+    <div class="flex items-center justify-between text-on-surface-variant">
+    <span class="text-sm font-medium">10 минут</span>
+    <div class="flex gap-1">
+    <span class="material-symbols-outlined text-tertiary text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+    <span class="text-xs font-bold text-on-surface">4.7</span>
+    </div>
+    </div>
+    </div>
+    <!-- Quick Card 4 -->
+    <div class="flex-shrink-0 w-72 snap-start">
+    <div class="relative rounded-3xl overflow-hidden mb-4 aspect-square group">
+    <img alt="Soup" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Creamy tomato basil soup with a swirl of olive oil and a piece of toasted focaccia on the side" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ0ZzWbufrrIXN2f5lknqhUBw2YH_Z5WliXC3OZtOjk1TatZQeYMbYjwvjZ-BWI9TceVS-dGWRgLEEuLufarEt_u3FvTuV_NC5xpEoztTOPn9svwZG6DxxCNK-4CCsJwUW86uhsucAii_QAXy1w7sJ_JRD8h3hoBlV8_vYUKCDsx11O5QflhGn8m7kbca1by5Eh3gXAsiNWKN3UzkAVnQ1QXGbmleERUW0NzYVyYKcVqMHLEvya5oso80lcs0SySpXwnPOKWuDvLw"/>
+    <div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full text-primary ambient-shadow cursor-pointer">
+    <span class="material-symbols-outlined text-xl">favorite</span>
+    </div>
+    </div>
+    <h3 class="font-bold text-lg mb-1">Томатный суп-пюре</h3>
+    <div class="flex items-center justify-between text-on-surface-variant">
+    <span class="text-sm font-medium">15 минут</span>
+    <div class="flex gap-1">
+    <span class="material-symbols-outlined text-tertiary text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+    <span class="text-xs font-bold text-on-surface">5.0</span>
+    </div>
+    </div>
+    </div>
+    </div>
+    </section>
+    <!-- Taste Profile Teaser -->
+    <section class="bg-surface-container-low rounded-[3rem] p-12 flex flex-col md:flex-row items-center gap-12">
+    <div class="md:w-1/2">
+    <h2 class="text-4xl font-extrabold text-on-surface mb-6 tracking-tight">Ваш личный гастро-профиль</h2>
+    <p class="text-on-surface-variant text-lg mb-8 font-body">FridgeChef анализирует ваши предпочтения и ингредиенты в холодильнике, чтобы предлагать только то, что вам действительно понравится.</p>
+    <div class="flex gap-4">
+    <div class="p-6 bg-surface-container-lowest rounded-2xl flex-1 ambient-shadow">
+    <div class="w-12 h-12 bg-secondary-container rounded-full flex items-center justify-center mb-4 text-on-secondary-container">
+    <span class="material-symbols-outlined">restaurant</span>
+    </div>
+    <h4 class="font-bold mb-1">Любимые вкусы</h4>
+    <p class="text-xs text-on-surface-variant">Острый, Кислый, Умами</p>
+    </div>
+    <div class="p-6 bg-surface-container-lowest rounded-2xl flex-1 ambient-shadow">
+    <div class="w-12 h-12 bg-tertiary-container rounded-full flex items-center justify-center mb-4 text-on-tertiary-container">
+    <span class="material-symbols-outlined">health_and_safety</span>
+    </div>
+    <h4 class="font-bold mb-1">Диета</h4>
+    <p class="text-xs text-on-surface-variant">Без глютена, Низкокалорийно</p>
+    </div>
+    </div>
+    </div>
+    <div class="md:w-1/2 flex justify-center">
+    <div class="relative w-64 h-64">
+    <!-- Conceptual Radar Chart (Visual Only) -->
+    <div class="absolute inset-0 rounded-full border-[20px] border-surface-container-highest flex items-center justify-center">
+    <div class="w-32 h-32 bg-primary rounded-full opacity-20 blur-xl"></div>
+    <span class="material-symbols-outlined text-7xl text-primary opacity-40">query_stats</span>
+    </div>
+    <!-- Chips around -->
+    <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full font-bold text-sm">Сладкое</div>
+    <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full font-bold text-sm">Пряное</div>
+    <div class="absolute top-1/2 -left-12 -translate-y-1/2 px-4 py-2 bg-surface-container-lowest text-primary rounded-full font-bold text-sm shadow-sm">Соленое</div>
+    <div class="absolute top-1/2 -right-12 -translate-y-1/2 px-4 py-2 bg-surface-container-lowest text-primary rounded-full font-bold text-sm shadow-sm">Кислое</div>
+    </div>
+    </div>
+    </section>
+    </main>
+    <!-- BottomNavBar (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-white dark:bg-stone-900 tonal-transition flex items-center justify-around z-50 shadow-lg">
+    <button class="flex flex-col items-center gap-1 text-orange-600">
+    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+    <span class="text-[10px] font-bold">Home</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-stone-400">
+    <span class="material-symbols-outlined">explore</span>
+    <span class="text-[10px] font-medium">Explore</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-stone-400">
+    <span class="material-symbols-outlined">shopping_basket</span>
+    <span class="text-[10px] font-medium">Pantry</span>
+    </button>
+    <button class="flex flex-col items-center gap-1 text-stone-400">
+    <span class="material-symbols-outlined">person</span>
+    <span class="text-[10px] font-medium">Profile</span>
+    </button>
+    </nav>
+    </body></html>
+    
+    <!-- Результаты поиска (Десктоп) -->
+    <!DOCTYPE html>
+    
+    <html class="light" lang="ru"><head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>FridgeChef - Результаты поиска</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "error-dim": "#b92902",
+                            "surface-container": "#ffe3d2",
+                            "primary-fixed": "#ff7a2f",
+                            "on-tertiary-fixed-variant": "#5e4000",
+                            "on-surface-variant": "#7f512e",
+                            "surface": "#fff4ef",
+                            "primary-container": "#ff7a2f",
+                            "secondary-container": "#ffc69f",
+                            "on-primary-fixed-variant": "#4f1c00",
+                            "surface-variant": "#ffd4b9",
+                            "on-primary-container": "#401500",
+                            "on-tertiary-container": "#523700",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary-fixed-dim": "#eba60f",
+                            "on-secondary-fixed": "#552800",
+                            "on-primary-fixed": "#000000",
+                            "surface-container-highest": "#ffd4b9",
+                            "primary-dim": "#893600",
+                            "surface-tint": "#9c3f00",
+                            "outline": "#9e6b47",
+                            "tertiary-dim": "#6b4900",
+                            "primary-fixed-dim": "#f66700",
+                            "secondary-fixed": "#ffc69f",
+                            "secondary-dim": "#7e3e00",
+                            "secondary-fixed-dim": "#ffb37d",
+                            "primary": "#9c3f00",
+                            "outline-variant": "#dba078",
+                            "on-error": "#ffefec",
+                            "surface-bright": "#fff4ef",
+                            "surface-dim": "#ffc9a6",
+                            "error": "#b02500",
+                            "on-surface": "#4a2506",
+                            "on-tertiary": "#fff1df",
+                            "inverse-primary": "#fe6b00",
+                            "on-secondary-fixed-variant": "#803f00",
+                            "on-error-container": "#520c00",
+                            "inverse-surface": "#1c0900",
+                            "on-tertiary-fixed": "#372400",
+                            "tertiary-container": "#fbb423",
+                            "on-secondary": "#fff0e8",
+                            "inverse-on-surface": "#c99169",
+                            "tertiary-fixed": "#fbb423",
+                            "secondary": "#904800",
+                            "on-background": "#4a2506",
+                            "surface-container-low": "#ffede4",
+                            "on-secondary-container": "#723700",
+                            "error-container": "#f95630",
+                            "surface-container-high": "#ffdcc6",
+                            "tertiary": "#7a5400",
+                            "on-primary": "#fff0ea",
+                            "background": "#fff4ef"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                        },
+                        "fontFamily": {
+                            "headline": ["Plus Jakarta Sans"],
+                            "body": ["Inter"],
+                            "label": ["Inter"]
+                        }
+                    },
+                },
+            }
+        </script>
+    <style>
+            .material-symbols-outlined {
+                font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            }
+            .tonal-transition {
+                background: linear-gradient(to bottom, transparent, rgba(255, 244, 239, 0.8));
+            }
+            .premium-shimmer {
+                background: linear-gradient(135deg, #9c3f00 0%, #ff7a2f 100%);
+            }
+        </style>
+    </head>
+    <body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar (Shared Component) -->
+    <header class="fixed top-0 w-full z-50 bg-stone-50/70 dark:bg-stone-900/70 backdrop-blur-xl shadow-sm dark:shadow-none">
+    <nav class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto font-['Plus_Jakarta_Sans'] tracking-tight">
+    <div class="text-2xl font-bold tracking-tighter text-orange-600 dark:text-orange-500">FridgeChef</div>
+    <div class="hidden md:flex items-center gap-8">
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors" href="#">Discover</a>
+    <a class="text-orange-600 dark:text-orange-400 font-bold border-b-2 border-orange-600 hover:text-orange-500 dark:hover:text-orange-300 transition-colors" href="#">Recipes</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors" href="#">Pantry</a>
+    <a class="text-stone-600 dark:text-stone-400 font-medium hover:text-orange-500 dark:hover:text-orange-300 transition-colors" href="#">Plan</a>
+    </div>
+    <div class="flex items-center gap-4">
+    <div class="relative group">
+    <span class="material-symbols-outlined text-stone-600 dark:text-stone-400">notifications</span>
+    </div>
+    <img alt="Chef Profile" class="w-10 h-10 rounded-full border-2 border-orange-600/20" data-alt="professional portrait of a chef in a white uniform with a friendly smile, warm lighting, minimalist kitchen background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIDG0wclUPKTZlvxzWiI266OkdF4wZ0lDYZj6NVKdbc63p0DgtDU2L7tmpjBEN1SNqx9sO1QxVRhGMmK57ykUUzerYKrz2DaZ7y3RWnC3dDg_NEj4TZjfimwqBRRyftnUsan0neVVgzVzNc2Y27DRbIMzkEnTok61CqQ0LWUr4VPCK5hnh_xm-3Tc2n8UGw9riBbsNP4Rcve5thcpCuTXm3Sj3vw6KJiFkVrqHKCO3LZjlK635MLn2hHm7fi0V2uH5bMa397bXJy0"/>
+    </div>
+    </nav>
+    </header>
+    <!-- SideNavBar (Shared Component) -->
+    <aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 border-r-0 bg-white dark:bg-stone-950 tonal-shift bg-stone-50 dark:bg-stone-900 flex-col pt-24 pb-8 h-full z-40">
+    <div class="px-6 mb-8">
+    <h2 class="text-orange-600 font-black text-lg uppercase tracking-widest">The Culinary Editorial</h2>
+    <p class="text-stone-400 text-xs font-medium">Premium Curator</p>
+    </div>
+    <nav class="flex-1 space-y-1">
+    <a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 group transition-all duration-200" href="#">
+    <span class="material-symbols-outlined">home</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm">Home</span>
+    </a>
+    <a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 group transition-all duration-200" href="#">
+    <span class="material-symbols-outlined">bookmark</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm">Saved</span>
+    </a>
+    <a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 group transition-all duration-200" href="#">
+    <span class="material-symbols-outlined">shopping_basket</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm">Grocery List</span>
+    </a>
+    <a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 group transition-all duration-200" href="#">
+    <span class="material-symbols-outlined">group</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm">Community</span>
+    </a>
+    <a class="flex items-center gap-4 text-stone-500 dark:text-stone-400 px-6 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 group transition-all duration-200" href="#">
+    <span class="material-symbols-outlined">settings</span>
+    <span class="font-['Plus_Jakarta_Sans'] text-sm">Settings</span>
+    </a>
+    </nav>
+    <div class="px-6">
+    <button class="w-full premium-shimmer text-white py-4 rounded-full font-bold shadow-lg shadow-orange-600/20 active:scale-95 transition-transform duration-150">
+                    Start Cooking
+                </button>
+    </div>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main class="md:ml-64 pt-24 pb-12 px-8 max-w-7xl">
+    <!-- Search Header & Context -->
+    <section class="mb-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div>
+    <span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Поиск по ингредиентам</span>
+    <h1 class="text-5xl font-headline font-extrabold text-on-surface tracking-tighter leading-tight">Подобранные рецепты</h1>
+    <div class="mt-4 flex flex-wrap gap-3">
+    <span class="inline-flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-semibold">
+                                яйца <span class="material-symbols-outlined text-sm">close</span>
+    </span>
+    <span class="inline-flex items-center gap-2 px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-semibold">
+                                томаты <span class="material-symbols-outlined text-sm">close</span>
+    </span>
+    </div>
+    </div>
+    <!-- Quick Filters -->
+    <div class="flex flex-wrap gap-2">
+    <button class="px-5 py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant/20 font-semibold text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-all">Завтрак</button>
+    <button class="px-5 py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant/20 font-semibold text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-all">Быстро и просто</button>
+    <button class="px-5 py-2.5 rounded-full bg-surface-container-lowest border border-outline-variant/20 font-semibold text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-all">Вегетарианское</button>
+    <button class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-surface-container-high font-bold text-on-surface-variant">
+    <span class="material-symbols-outlined text-lg">tune</span> Фильтры
+                        </button>
+    </div>
+    </div>
+    </section>
+    <!-- Featured Editorial Recipe (Bento Large) -->
+    <section class="mb-16">
+    <div class="relative group bg-surface-container-lowest rounded-[2rem] overflow-hidden flex flex-col md:flex-row items-stretch shadow-sm">
+    <div class="md:w-3/5 relative min-h-[400px]">
+    <img alt="Shakshuka" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="vibrant top-down shot of a spicy shakshuka in a cast iron skillet with perfectly poached eggs and fresh herbs on a rustic table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_LDVYQkRCgMKx6zrpdckVqTHdBhiyLfdp3G-t9SMigM_SO4Y8rBlC7yaeuVyhCW2Q7zM6P8e--GI1pPJRWhQzIBvWyXX3rNN3C6gT6ze4SbvLoNIDhwUnXJ-To0LBi2kDRQj1SpRuS2NRf0wXPY_r5tX_Rk69beujHGaHivpK5S7G5jxh5T-wACqSxgSSEjmWT8vj8KTEQ4S5OP1knawLbWhN-6pk6JrLVP8CLJdvVKoG7b-Ikv48lb92twEquEtA3hdno_79LYo"/>
+    <div class="absolute top-6 left-6 flex gap-2">
+    <span class="px-4 py-1.5 bg-white/90 backdrop-blur-md rounded-full text-xs font-extrabold text-primary-dim uppercase tracking-tighter">Выбор редакции</span>
+    </div>
+    </div>
+    <div class="md:w-2/5 p-12 flex flex-col justify-center">
+    <div class="flex items-center gap-4 mb-6">
+    <div class="flex items-center gap-1 text-tertiary">
+    <span class="material-symbols-outlined text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+    <span class="font-bold text-sm">4.9</span>
+    </div>
+    <div class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest">20 МИН • СЛОЖНОСТЬ: ЛЕГКО</div>
+    </div>
+    <h2 class="text-4xl font-headline font-bold text-on-surface mb-4 leading-tight">Классическая Шакшука с Фетой</h2>
+    <p class="text-on-surface-variant mb-8 leading-relaxed">Насыщенный томатный соус с восточными специями и нежными яйцами-пашот. Идеально для завтрака или позднего бранча.</p>
+    <button class="self-start px-8 py-4 premium-shimmer text-on-primary rounded-full font-bold shadow-lg active:scale-95 transition-transform">
+                            Смотреть рецепт
+                        </button>
+    </div>
+    </div>
+    </section>
+    <!-- Recipe Grid -->
+    <section>
+    <div class="flex justify-between items-center mb-8">
+    <h3 class="text-2xl font-headline font-bold text-on-surface">Найдено 24 результата</h3>
+    <div class="flex items-center gap-2 text-on-surface-variant font-medium">
+                        Сортировка: <span class="text-primary cursor-pointer border-b border-primary/20">По релевантности</span>
+    </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <!-- Recipe Card 1 -->
+    <div class="group bg-surface-container-lowest rounded-[1.5rem] p-4 transition-all hover:-translate-y-1">
+    <div class="relative rounded-[1.25rem] overflow-hidden aspect-[4/5] mb-4">
+    <img alt="Avocado Toast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="elegant avocado toast with soft boiled eggs and cherry tomatoes on artisanal bread, clean white plate, natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvTSSIHZX_QA5PbAzCHelb8Ou2KJdODJ-VnwSy8bqsioZrBgB37OSO-wdfdHq8qOea3Ym4FtPquctvGf4om9cb6SaLuKl4Im2XOS43f2CRDZ7b1ujQWmUCVKzmI0E0gQWXidn-cDnOOAuOct8GGyE65KWYC_5-EGn1SwyhUYBXyP6y0VHosEqOvgTFP1Og4Bw0mUiqpWEuj2IORGMl-dW8tMgudyJnPTtdkQGfPkYXAMlcayKi9b3H4OOkgl3FzZ7dF2HdD7OZk94"/>
+    <button class="absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+    <span class="material-symbols-outlined">bookmark</span>
+    </button>
+    </div>
+    <div class="px-2">
+    <div class="flex justify-between items-start mb-2">
+    <h4 class="text-xl font-headline font-bold leading-tight group-hover:text-primary transition-colors">Тост с авокадо и яйцом-пашот</h4>
+    </div>
+    <div class="flex items-center gap-4 text-on-surface-variant text-xs font-semibold uppercase">
+    <span>15 МИН</span>
+    <span>350 ККАЛ</span>
+    </div>
+    </div>
+    </div>
+    <!-- Recipe Card 2 (Premium) -->
+    <div class="group bg-surface-container-lowest rounded-[1.5rem] p-4 transition-all hover:-translate-y-1">
+    <div class="relative rounded-[1.25rem] overflow-hidden aspect-[4/5] mb-4">
+    <img alt="Gourmet Omelette" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="close up of a professional gourmet omelette stuffed with vegetables and herbs, luxurious restaurant setting, warm mood lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQkuVeIZ97h4hNxt2xVlfLtGNrxNlpABTlIJ22v2ETHWEuJ4PTxIS3KyLZ0DizVHpM9gDNzSlUWkCs_tT-DjhNn2SxSqyFojyXXi5_1D81ENB6zAJNs9SYG5UOcx3aCBzQx8shUIWcpoynsDp2-mWjk4Sa6UUdQRNfu41YBwr-LfhNUuh66KtBBQG_NDW5mbacqPo_-sRToP_hppo_Yln2nThlNRcb6b4bAZwBG5JnRrz83VkAGUjwhN2ocwWImm2rrbL05J41AYg"/>
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-6 text-center">
+    <span class="material-symbols-outlined text-4xl mb-2">lock</span>
+    <span class="font-headline font-bold text-lg">Эксклюзивный контент</span>
+    <span class="text-xs opacity-90 mt-1 uppercase tracking-widest">Только для Premium</span>
+    </div>
+    </div>
+    <div class="px-2 opacity-60">
+    <h4 class="text-xl font-headline font-bold leading-tight mb-2">Омлет «Трюфельный сад»</h4>
+    <div class="flex items-center gap-4 text-on-surface-variant text-xs font-semibold uppercase">
+    <span>25 МИН</span>
+    <span>420 ККАЛ</span>
+    </div>
+    </div>
+    </div>
+    <!-- Recipe Card 3 -->
+    <div class="group bg-surface-container-lowest rounded-[1.5rem] p-4 transition-all hover:-translate-y-1">
+    <div class="relative rounded-[1.25rem] overflow-hidden aspect-[4/5] mb-4">
+    <img alt="Tomato Frittata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="golden brown italian frittata with sun-dried tomatoes and basil in a ceramic baking dish, Mediterranean kitchen vibe" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6Gl4dFibwewj-xXyAokMrxgdThh-xaiYg6xtXCzdLYpGR665lqsCMJVADgQqSqQksrHUwaZfyj_S1CAFUqJbK5hspye-LaBZptPxbDWR8ucFJuDuBfZ2RJQt9QMoCIz0VdhxKm3kyzGja1o36r-DxZOCGNhmLJBat97JJy1DrzDux2rKoa-N881QCLobyl71Kbuw-7zSwwNVSyIFBeHET9SCM43UNrZMprWFomaWPtfcLRp_BCXfgRmiBUOuKrxQlcwr47DSjdXs"/>
+    <button class="absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+    <span class="material-symbols-outlined">bookmark</span>
+    </button>
+    </div>
+    <div class="px-2">
+    <h4 class="text-xl font-headline font-bold leading-tight mb-2 group-hover:text-primary transition-colors">Фриттата с черри и базиликом</h4>
+    <div class="flex items-center gap-4 text-on-surface-variant text-xs font-semibold uppercase">
+    <span>30 МИН</span>
+    <span>280 ККАЛ</span>
+    </div>
+    </div>
+    </div>
+    <!-- Recipe Card 4 -->
+    <div class="group bg-surface-container-lowest rounded-[1.5rem] p-4 transition-all hover:-translate-y-1">
+    <div class="relative rounded-[1.25rem] overflow-hidden aspect-[4/5] mb-4">
+    <img alt="Poached Eggs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="perfectly poached eggs on a bed of braised tomatoes and spinach, elegant plating, soft steam rising" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6WDcQ-7ZJHKILuYGrgcYjhGQekFxSFUWWyT-H1KYnXZT4RvI5Ze8tQJjF5EuKSpzf1-eH7hBEW7rH-on9t-6jgraQeXFOmxfwgRzSTZZ3pgmHiT6mk9ArrbLoDFqs0w_2QDRGN6ysWlNBZcM4wUMDag73X2dw-jsNQ8V6FyttBMzN3UZmdyljKrWAOQ9ApIZRQRV8MX9Uhe-HEhW5pGwlr0WWFujGyuwvwOxcr09P83CL4bBJRku8HDFlS4VJEoySaUiK7RJihGA"/>
+    <button class="absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+    <span class="material-symbols-outlined">bookmark</span>
+    </button>
+    </div>
+    <div class="px-2">
+    <h4 class="text-xl font-headline font-bold leading-tight mb-2 group-hover:text-primary transition-colors">Яйца Бенедикт «Тоскана»</h4>
+    <div class="flex items-center gap-4 text-on-surface-variant text-xs font-semibold uppercase">
+    <span>25 МИН</span>
+    <span>410 ККАЛ</span>
+    </div>
+    </div>
+    </div>
+    <!-- Recipe Card 5 (Premium) -->
+    <div class="group bg-surface-container-lowest rounded-[1.5rem] p-4 transition-all hover:-translate-y-1">
+    <div class="relative rounded-[1.25rem] overflow-hidden aspect-[4/5] mb-4">
+    <img alt="Fancy Breakfast" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="artistic breakfast spread with multiple small dishes featuring eggs and heirloom tomatoes, fine dining presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxqCrLzG3aza7iVjJ1v1p5Eb-GVDlWP3fh_XGj0dUBwh8r8LzMpOsguHApC3ua1WitwvechVaqvalTi8BOQpi8mWlukw5QEYRk5xS1OinILARbvziU8UrKl9yTPRF1nqP298GeSnhZWGzbtT7QpHl4FBy89czbytBjBYwJXR1wevfh5hmHIfZ8YVPxdMS5qUvc0CiNHryh9rZAV4gnUlQhA0TCzb8sps3p-amKv7NYIpfFkRocSHwZc-pzt2cK2CrIfYNleYl-p2g"/>
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-6 text-center">
+    <span class="material-symbols-outlined text-4xl mb-2">lock</span>
+    <span class="font-headline font-bold text-lg">Эксклюзивный контент</span>
+    </div>
+    </div>
+    <div class="px-2 opacity-60">
+    <h4 class="text-xl font-headline font-bold leading-tight mb-2">Дегустационный сет «Утро в Милане»</h4>
+    <div class="flex items-center gap-4 text-on-surface-variant text-xs font-semibold uppercase">
+    <span>45 МИН</span>
+    <span>520 ККАЛ</span>
+    </div>
+    </div>
+    </div>
+    <!-- Recipe Card 6 -->
+    <div class="group bg-surface-container-lowest rounded-[1.5rem] p-4 transition-all hover:-translate-y-1">
+    <div class="relative rounded-[1.25rem] overflow-hidden aspect-[4/5] mb-4">
+    <img alt="Quick Salad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="fresh garden salad with soft boiled eggs and sun-ripened tomatoes, light dressing, crisp textures, natural outdoor light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlncHqmOyf55hD-nww5bvWuLJXLVoadzgv72wapxKFqZCckVRCgAWtHK-gc_a958zmQ4f7gWP6dN_phtLPEyU_R6kDDPGk3Vl-4_P-Z4_Lbkd4envZuraAxZtLIq3ZBBM_1yJdMcIdNvsR-WsDIosFN1VC8HRJ0MJ0TwEeMgBJzMx183CfVI80NuWuE44E2U06AT1oYY0XIE51iuhF2af4xsTmCRZhhr4KVLl0HNSXk28Rx0pRw03sC7V1i7j_3IoHhvxL0_dnxWk"/>
+    <button class="absolute top-3 right-3 w-10 h-10 bg-white/80 backdrop-blur-md rounded-full flex items-center justify-center text-on-surface hover:text-primary transition-colors">
+    <span class="material-symbols-outlined">bookmark</span>
+    </button>
+    </div>
+    <div class="px-2">
+    <h4 class="text-xl font-headline font-bold leading-tight mb-2 group-hover:text-primary transition-colors">Салат с яйцом и вялеными томатами</h4>
+    <div class="flex items-center gap-4 text-on-surface-variant text-xs font-semibold uppercase">
+    <span>10 МИН</span>
+    <span>210 ККАЛ</span>
+    </div>
+    </div>
+    </div>
+    </div>
+    </section>
+    <!-- Pagination / Load More -->
+    <section class="mt-20 flex justify-center">
+    <button class="px-12 py-5 bg-surface-container-low text-on-surface font-bold rounded-full hover:bg-surface-container-high transition-colors">
+                    Показать еще рецепты
+                </button>
+    </section>
+    </main>
+    <!-- Subtle Footer Info -->
+    <footer class="md:ml-64 py-12 px-8 border-t border-outline-variant/10 text-on-surface-variant/60 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
+    <p>© 2026 FridgeChef — Личный куратор вашей кухни</p>
+    <div class="flex gap-8">
+    <a class="hover:text-primary" href="#">Помощь</a>
+    <a class="hover:text-primary" href="#">Конфиденциальность</a>
+    <a class="hover:text-primary" href="#">Условия</a>
+    </div>
+    </footer>
+    </body></html>
+    
+    <!-- Личный кабинет (Десктоп) -->
+    <!DOCTYPE html><html lang="ru"><head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Профиль - FridgeChef</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "error-dim": "#b92902",
+                            "surface-container": "#ffe3d2",
+                            "primary-fixed": "#ff7a2f",
+                            "on-tertiary-fixed-variant": "#5e4000",
+                            "on-surface-variant": "#7f512e",
+                            "surface": "#fff4ef",
+                            "primary-container": "#ff7a2f",
+                            "secondary-container": "#ffc69f",
+                            "on-primary-fixed-variant": "#4f1c00",
+                            "surface-variant": "#ffd4b9",
+                            "on-primary-container": "#401500",
+                            "on-tertiary-container": "#523700",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary-fixed-dim": "#eba60f",
+                            "on-secondary-fixed": "#552800",
+                            "on-primary-fixed": "#000000",
+                            "surface-container-highest": "#ffd4b9",
+                            "primary-dim": "#893600",
+                            "surface-tint": "#9c3f00",
+                            "outline": "#9e6b47",
+                            "tertiary-dim": "#6b4900",
+                            "primary-fixed-dim": "#f66700",
+                            "secondary-fixed": "#ffc69f",
+                            "secondary-dim": "#7e3e00",
+                            "secondary-fixed-dim": "#ffb37d",
+                            "primary": "#9c3f00",
+                            "outline-variant": "#dba078",
+                            "on-error": "#ffefec",
+                            "surface-bright": "#fff4ef",
+                            "surface-dim": "#ffc9a6",
+                            "error": "#b02500",
+                            "on-surface": "#4a2506",
+                            "on-tertiary": "#fff1df",
+                            "inverse-primary": "#fe6b00",
+                            "on-secondary-fixed-variant": "#803f00",
+                            "on-error-container": "#520c00",
+                            "inverse-surface": "#1c0900",
+                            "on-tertiary-fixed": "#372400",
+                            "tertiary-container": "#fbb423",
+                            "on-secondary": "#fff0e8",
+                            "inverse-on-surface": "#c99169",
+                            "tertiary-fixed": "#fbb423",
+                            "secondary": "#904800",
+                            "on-background": "#4a2506",
+                            "surface-container-low": "#ffede4",
+                            "on-secondary-container": "#723700",
+                            "error-container": "#f95630",
+                            "surface-container-high": "#ffdcc6",
+                            "tertiary": "#7a5400",
+                            "on-primary": "#fff0ea",
+                            "background": "#fff4ef"
+                        },
+                        "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "2xl": "1.5rem",
+                            "full": "9999px"
+                        },
+                        "fontFamily": {
+                            "headline": ["Plus Jakarta Sans"],
+                            "body": ["Inter"],
+                            "label": ["Inter"]
+                        }
+                    },
+                },
+            }
+        </script>
+    <style>
+            body { font-family: 'Inter', sans-serif; background-color: #fff4ef; color: #4a2506; }
+            .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+            .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+            .tonal-transition { transition: background-color 0.3s ease; }
+            .ambient-shadow { box-shadow: 0 12px 32px rgba(74, 37, 6, 0.08); }
+            .glass-header { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+            .no-scrollbar::-webkit-scrollbar { display: none; }
+        </style>
+    </head>
+    <body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+    <aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 border-r-0 tonal-shift bg-stone-50 dark:bg-stone-900 flex-col pt-24 pb-8 z-40">
+    <div class="px-8 mb-12">
+    <h1 class="text-orange-600 font-black text-2xl tracking-tighter" style="">FridgeChef</h1>
+    </div>
+    <nav class="flex-1 flex flex-col space-y-1">
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-8 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#" style="">
+    <span class="material-symbols-outlined mr-4" data-icon="home" style="">home</span>
+                    Home
+                </a>
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-8 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#" style="">
+    <span class="material-symbols-outlined mr-4" data-icon="bookmark" style="">bookmark</span>
+                    Saved
+                </a>
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-8 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#" style="">
+    <span class="material-symbols-outlined mr-4" data-icon="shopping_basket" style="">shopping_basket</span>
+                    Grocery List
+                </a>
+    <a class="flex items-center text-stone-500 dark:text-stone-400 px-8 py-3 hover:bg-stone-100 dark:hover:bg-stone-800 hover:text-orange-600 transition-colors font-['Plus_Jakarta_Sans'] text-sm" href="#" style="">
+    <span class="material-symbols-outlined mr-4" data-icon="group" style="">group</span>
+                    Community
+                </a>
+    <a class="flex items-center text-orange-600 dark:text-orange-400 font-bold bg-orange-50 dark:bg-orange-950/30 rounded-r-full px-8 py-3 transition-transform duration-200 translate-x-1 font-['Plus_Jakarta_Sans'] text-sm" href="#" style="">
+    <span class="material-symbols-outlined mr-4" data-icon="settings" style="">settings</span>Cabinet</a>
+    </nav>
+    <div class="px-6 mt-auto">
+    <button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary py-4 rounded-full font-bold shadow-lg hover:opacity-90 transition-all flex items-center justify-center gap-2" style="">
+    <span class="material-symbols-outlined" data-icon="restaurant" style="">restaurant</span>
+                    Start Cooking
+                </button>
+    </div>
+    </aside>
+    <main class="md:ml-64 min-h-screen">
+    <header class="fixed top-0 right-0 left-0 md:left-64 h-20 bg-stone-50/70 glass-header z-30 flex items-center justify-between px-8 shadow-sm">
+    <div class="flex items-center gap-4">
+    <span class="text-on-surface-variant font-medium text-sm" style="">The Culinary Editorial</span>
+    </div>
+    <div class="flex items-center gap-6">
+    <span class="material-symbols-outlined text-stone-600 cursor-pointer hover:text-orange-600 transition-colors" data-icon="notifications" style="">notifications</span>
+    <div class="h-10 w-10 rounded-full overflow-hidden border-2 border-primary-container">
+    <img alt="Chef Profile" class="h-full w-full object-cover" data-alt="Portrait of a young woman with a warm, professional expression in a sunlit kitchen environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE5fceVRR-jjWNCaUGh4siyINvhDpQOLYh9JNMQ7tG42oOwGZm7lDd4Al6r4YCYrqcz764RClCdk_Eq0vsqhHr8atvkX6mrWJrc-Bet7DF5eefX4LmzjrD0m22eNXL5TntBqk0yp7U_9wT8Iam4R9pdMEwBJzN4SPy3EdiUFdeKbNyO-OH5M2Nc-FBRA4wUHtdxCwOXcqrEtZvkOZ9EiQqjhmjnbKXEBjLzus_DajJ7AJT8R5gymDJNakpe6xvXkN00wmYct5YY58" style="">
+    </div>
+    </div>
+    </header>
+    <section class="pt-32 pb-20 px-8 md:px-12 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+    <div class="lg:col-span-4 flex flex-col items-center lg:items-start space-y-6">
+    <div class="relative group">
+    <div class="w-48 h-48 md:w-56 md:h-56 rounded-2xl overflow-hidden ambient-shadow ring-4 ring-white">
+    <img alt="Александрия Ривера" class="w-full h-full object-cover" data-alt="Close-up artistic portrait of Alexandria Rivera with natural lighting and soft editorial background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU7uuQMKuVKpSlMImihPU2Wh57CYyIZjkB6mCLLkbfrAoPDgDR24gdq8pVBbz6ADcWxC7arkd5FdR3myEfyymMeruRg3t64M1Juu6O51Gy0cBOMV1rRf53n8ggMY-D7tePYcXbot1yz7aIhZq53jAF7WVWppJbMBJsGhQ2T5PDFp1iBvwQnq_1Rv7hMCMTocQRmP87Gwi5vZMiZV7zqyQrbT9QYBKmqjCN8r3L_12jp0eZijxNgGqBkajtWthGLYJmNMDT_gJ-Kgs" style="">
+    </div>
+    <button class="absolute -bottom-2 -right-2 bg-surface-container-lowest p-3 rounded-full ambient-shadow text-primary hover:scale-105 transition-transform" style="">
+    <span class="material-symbols-outlined" data-icon="photo_camera" style="">photo_camera</span>
+    </button>
+    </div>
+    <div class="text-center lg:text-left">
+    <h2 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight mb-2" style="">Магомед<br><div>Расул</div></h2>
+    <p class="text-on-surface-variant font-medium" style="">Премиум-кулинар &amp; Фуд-энтузиаст</p>
+    </div>
+    <div class="w-full space-y-3">
+    <h3 class="text-xs font-bold uppercase tracking-widest text-outline mb-4" style="">Пищевые предпочтения</h3>
+    <div class="flex flex-wrap gap-2">
+    <span class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-medium flex items-center gap-2" style="">
+    <span class="material-symbols-outlined text-sm" data-icon="leafy_green" style="">energy_savings_leaf</span>
+                                    Вегетарианское
+                                </span>
+    <span class="px-4 py-2 bg-secondary-container text-on-secondary-container rounded-full text-sm font-medium flex items-center gap-2" style="">
+    <span class="material-symbols-outlined text-sm" data-icon="bakery_dining" style="">bakery_dining</span>
+                                    Без глютена
+                                </span>
+    <span class="px-4 py-2 bg-stone-100 text-stone-500 rounded-full text-sm font-medium flex items-center gap-2 cursor-pointer hover:bg-orange-50 hover:text-orange-600 transition-colors" style="">
+    <span class="material-symbols-outlined text-sm" data-icon="add" style="">add</span>
+                                    Добавить
+                                </span>
+    </div>
+    </div>
+    </div>
+    <div class="lg:col-span-8 space-y-8">
+    <div class="bg-surface-container-low rounded-2xl p-8 flex flex-col md:flex-row justify-between items-center gap-6 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-48 h-48 opacity-10 pointer-events-none">
+    <span class="material-symbols-outlined text-[120px]" data-icon="workspace_premium" style="font-variation-settings: &quot;FILL&quot; 1;">workspace_premium</span>
+    </div>
+    <div class="relative z-10 text-center md:text-left">
+    <h3 class="text-2xl font-headline font-bold text-on-surface mb-2" style="">Открыть мастер-классы</h3>
+    <p class="text-on-surface-variant max-w-sm" style="">Получите доступ к эксклюзивным рецептам от мировых шеф-поваров и видео-урокам высокого качества.</p>
+    </div>
+    <button class="bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold shadow-lg hover:scale-105 transition-transform z-10 whitespace-nowrap" style="">
+                                Управление подпиской
+                            </button>
+    </div>
+    <div class="bg-surface-container-lowest rounded-2xl ambient-shadow overflow-hidden">
+    <div class="divide-y divide-outline-variant/10">
+    <a class="flex items-center justify-between p-6 hover:bg-orange-50/50 transition-colors group" href="#" style="">
+    <div class="flex items-center gap-4">
+    <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+    <span class="material-symbols-outlined" data-icon="person" style="">person</span>
+    </div>
+    <div>
+    <h4 class="font-bold text-on-surface" style="">Информация об аккаунте</h4>
+    <p class="text-xs text-on-surface-variant" style="">Личные данные и безопасность</p>
+    </div>
+    </div>
+    <span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right" style="">chevron_right</span>
+    </a>
+    <a class="flex items-center justify-between p-6 hover:bg-orange-50/50 transition-colors group" href="#" style="">
+    <div class="flex items-center gap-4">
+    <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+    <span class="material-symbols-outlined" data-icon="history" style="">history</span>
+    </div>
+    <div>
+    <h4 class="font-bold text-on-surface" style="">История приготовления</h4>
+    <p class="text-xs text-on-surface-variant" style="">Все ваши кулинарные шедевры в одном месте</p>
+    </div>
+    </div>
+    <span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right" style="">chevron_right</span>
+    </a>
+    <a class="flex items-center justify-between p-6 hover:bg-orange-50/50 transition-colors group" href="#" style="">
+    <div class="flex items-center gap-4">
+    <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
+    <span class="material-symbols-outlined" data-icon="settings" style="">settings</span>
+    </div>
+    <div>
+    <h4 class="font-bold text-on-surface" style="">Настройки приложения</h4>
+    <p class="text-xs text-on-surface-variant" style="">Уведомления, язык и тема оформления</p>
+    </div>
+    </div>
+    <span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right" style="">chevron_right</span>
+    </a>
+    <a class="flex items-center justify-between p-6 hover:bg-error-container/5 transition-colors group" href="#" style="">
+    <div class="flex items-center gap-4">
+    <div class="w-12 h-12 rounded-xl bg-error/10 text-error flex items-center justify-center">
+    <span class="material-symbols-outlined" data-icon="logout" style="">logout</span>
+    </div>
+    <div>
+    <h4 class="font-bold text-error" style="">Выйти</h4>
+    <p class="text-xs text-error/60" style="">Завершить текущую сессию</p>
+    </div>
+    </div>
+    <span class="material-symbols-outlined text-error/30" data-icon="chevron_right" style="">chevron_right</span>
+    </a>
+        </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+        <div class="bg-surface-container-low rounded-2xl p-6 flex flex-col justify-between h-40">
+        <span class="material-symbols-outlined text-primary text-3xl" data-icon="restaurant_menu" style="">restaurant_menu</span>
+        <div>
+        <span class="block text-3xl font-headline font-black text-on-surface" style="">42</span>
+        <span class="text-sm text-on-surface-variant" style="">Приготовлено блюд</span>
+        </div>
+        </div>
+        <div class="bg-surface-container-low rounded-2xl p-6 flex flex-col justify-between h-40">
+        <span class="material-symbols-outlined text-primary text-3xl" data-icon="star" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+        <div>
+        <span class="block text-3xl font-headline font-black text-on-surface" style="">12</span>
+        <span class="text-sm text-on-surface-variant" style="">Избранных поваров</span>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </section>
+        </main>
+        <nav class="md:hidden fixed bottom-0 left-0 w-full bg-stone-50/90 backdrop-blur-xl flex justify-around items-center h-20 px-4 z-50">
+        <button class="flex flex-col items-center text-stone-500 hover:text-orange-600 transition-colors" style="">
+        <span class="material-symbols-outlined" data-icon="home" style="">home</span>
+        <span class="text-[10px] mt-1" style="">Главная</span>
+        </button>
+        <button class="flex flex-col items-center text-stone-500 hover:text-orange-600 transition-colors" style="">
+        <span class="material-symbols-outlined" data-icon="bookmark" style="">bookmark</span>
+        <span class="text-[10px] mt-1" style="">Избранное</span>
+        </button>
+        <button class="flex flex-col items-center -mt-8 bg-gradient-to-br from-primary to-primary-container text-on-primary h-14 w-14 rounded-full shadow-lg" style="">
+        <span class="material-symbols-outlined leading-[56px]" data-icon="add" style="">add</span>
+        </button>
+        <button class="flex flex-col items-center text-stone-500 hover:text-orange-600 transition-colors" style="">
+        <span class="material-symbols-outlined" data-icon="shopping_basket" style="">shopping_basket</span>
+        <span class="text-[10px] mt-1" style="">Список</span>
+        </button>
+        <button class="flex flex-col items-center text-orange-600 font-bold" style="">
+        <span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: &quot;FILL&quot; 1;">person</span>
+        <span class="text-[10px] mt-1" style="">Профиль</span>
+        </button>
+        </nav>
+        <script src="script.js"></script>
+        </body>
+        </html>
